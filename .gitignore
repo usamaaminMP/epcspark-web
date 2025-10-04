@@ -1,0 +1,54 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/functions/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE and editor files
+.history/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+
+# Ignore node_modules in the root and in functions
+node_modules/
+functions/node_modules/
+
+# Ignore environment files for functions
+# /functions/.env.test
+# /functions/.env.live
+.env
+epcspark-web/
+
+# Environment files with secrets
+functions/.env.live
+functions/.env.test
+.env.production
+.env.development.backup

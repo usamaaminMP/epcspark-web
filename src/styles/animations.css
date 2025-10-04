@@ -1,0 +1,14 @@
+/* Gradient text that works on Safari/Chrome/Firefox (no background boxes) */
+.text-gradient {
+  background-image: var(--grad-hero);            /* already defined in theme */
+  background-size: 200% 200%;                    /* needed for shimmer */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;          /* Safari fix */
+}
+
+/* Optional soft glow for headline words */
+.text-glow {
+  text-shadow: 0 0 16px rgba(139,92,246,.35), 0 0 28px rgba(34,211,238,.22);
+} 

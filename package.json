@@ -1,0 +1,89 @@
+{
+  "name": "epcspark-website",
+  "version": "1.0.1",
+  "private": true,
+  "description": "EPC Spark - Advanced EPC Assessment Platform",
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "yarn": ">=1.22.0"
+  },
+  "dependencies": {
+    "@stripe/react-stripe-js": "^3.7.0",
+    "@stripe/stripe-js": "^7.3.1",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "bootstrap": "^5.3.6",
+    "bootstrap-icons": "^1.10.5",
+    "chart.js": "^4.5.0",
+    "embla-carousel-react": "^8.6.0",
+    "firebase": "^12.2.1",
+    "firebase-functions": "^6.3.2",
+    "firebase-tools": "^14.8.0",
+    "framer-motion": "^12.23.12",
+    "global": "^4.4.0",
+    "react": "^18.2.0",
+    "react-bootstrap": "^2.10.10",
+    "react-chartjs-2": "^5.3.0",
+    "react-countup": "^6.5.3",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.6.2",
+    "react-scripts": "5.0.1",
+    "sass": "^1.63.6",
+    "web-vitals": "^2.1.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "cross-env": "^7.0.3",
+    "png-to-ico": "^3.0.1",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.1",
+    "typescript": "^4.9.5"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "build:dev": "NODE_ENV=development react-scripts build",
+    "build:prod": "NODE_ENV=production react-scripts build",
+    "deploy:dev": "yarn build:dev && NODE_ENV=development firebase deploy --only hosting:epc-ai-test --project epc-ai-project",
+    "deploy:prod": "yarn build:prod && NODE_ENV=production firebase deploy --only hosting --project epc-ai-project",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "lint": "eslint src/**/*.{js,jsx,ts,tsx}",
+    "lint:fix": "eslint src/**/*.{js,jsx,ts,tsx} --fix",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,scss,json}\"",
+    "type-check": "tsc --noEmit",
+    "clean": "rimraf build",
+    "clean:all": "rimraf build node_modules .cache",
+    "clean:modules": "rimraf node_modules",
+    "clean:cache": "rimraf .cache",
+    "prebuild": "yarn clean",
+    "postinstall": "yarn type-check",
+    "validate": "yarn lint && yarn type-check && yarn test",
+    "deploy": "firebase deploy",
+    "stripe:check": "bash scripts/stripe-env-check.sh"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}

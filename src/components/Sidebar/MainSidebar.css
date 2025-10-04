@@ -1,0 +1,129 @@
+/* Sidebar Styles */
+.admin-sidebar {
+    position: fixed;
+    top: 4rem;
+    left: 0;
+    width: 16rem;
+    height: calc(100vh - 4rem);
+    background: #111111;
+    border-right: 1px solid #333333;
+    transition: var(--transition-smooth);
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.admin-sidebar.collapsed {
+    width: 4rem;
+}
+
+.admin-nav {
+    padding: 1rem 0;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    margin: 0.25rem 0;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    color: #ffffff !important;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    position: relative;
+}
+
+.nav-link:hover {
+    background: #1a1a1a;
+    color: #ffffff !important;
+}
+
+.nav-link.active {
+    background: var(--primary-500);
+    color: #ffffff !important;
+    box-shadow: var(--glow);
+}
+
+.nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--cyan-400);
+}
+
+.nav-icon {
+    font-size: 1.125rem;
+    min-width: 1.125rem;
+    color: #ffffff !important;
+}
+
+.nav-label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #ffffff !important;
+}
+
+.nav-chevron {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    transition: var(--transition-smooth);
+    color: #ffffff !important;
+}
+
+.nav-link:hover .nav-chevron {
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+/* Collapsed sidebar styles */
+.admin-sidebar.collapsed .nav-label,
+.admin-sidebar.collapsed .nav-chevron {
+    display: none;
+}
+
+.admin-sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar:not(.collapsed) {
+        transform: translateX(0);
+    }
+}
+
+/* Dark theme specific adjustments */
+:root[data-theme="dark"] .admin-sidebar {
+    background: #111111;
+    border-color: #333333;
+}
+
+:root[data-theme="light"] .admin-sidebar {
+    background: #111111;
+    border-color: #333333;
+}

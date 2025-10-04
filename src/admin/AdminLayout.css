@@ -1,0 +1,46 @@
+/* Admin Layout Styles */
+.admin-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0a0a0a;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Main Content Styles */
+.admin-main {
+  margin-top: 4rem;
+  margin-left: 16rem;
+  transition: var(--transition-smooth);
+  min-height: calc(100vh - 4rem);
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: calc(100% - 16rem);
+}
+
+.admin-sidebar.collapsed+.admin-main {
+  margin-left: 4rem;
+  width: calc(100% - 4rem);
+}
+
+.admin-content {
+  padding: 2rem;
+  max-width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .admin-content {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,20 @@
+/* styles/feature-heading-plain.css */
+
+/* Scope to feature cards only */
+.feature-card .feature-title {
+  /* kill gradient text + shimmer */
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--text) !important;       /* use theme text color */
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+/* If a decorative gradient bar was added via ::before/::after, remove it */
+.feature-card .feature-title::before,
+.feature-card .feature-title::after {
+  content: none !important;
+  background: none !important;
+} 

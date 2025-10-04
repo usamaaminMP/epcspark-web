@@ -1,0 +1,133 @@
+/* Gradient background that adapts to Bootstrap theme variables */
+.footer-hero {
+  position: relative;
+  background: radial-gradient(100% 60% at 100% 0%,
+      color-mix(in oklab, var(--brand-end, #4ea1ff) 22%, transparent) 0%,
+      transparent 70%),
+    radial-gradient(120% 80% at 0% 0%,
+      color-mix(in oklab, var(--brand-start, #7a3cff) 18%, transparent) 0%,
+      transparent 75%),
+    var(--bs-body-bg);
+  color: var(--bs-body-color);
+  overflow: hidden;
+}
+
+/* Background watermark text */
+.footer-hero::before {
+  content: "EPC SPARK";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12rem;
+  font-weight: 900;
+  opacity: 0.03;
+  color: var(--bs-body-color);
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+}
+
+/* Ensure content stays above watermark */
+.footer-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark theme specific styling */
+.footer-hero-dark {
+  background: radial-gradient(100% 60% at 100% 0%,
+      color-mix(in oklab, var(--brand-end, #4ea1ff) 30%, transparent) 0%,
+      transparent 70%),
+    radial-gradient(120% 80% at 0% 0%,
+      color-mix(in oklab, var(--brand-start, #7a3cff) 25%, transparent) 0%,
+      transparent 75%),
+    #0a0a0a;
+  color: white;
+}
+
+.footer-hero-dark::before {
+  color: white;
+  opacity: 0.04;
+}
+
+/* Light theme specific styling */
+.footer-hero-light {
+  background: radial-gradient(100% 60% at 100% 0%,
+      color-mix(in oklab, var(--brand-end, #4ea1ff) 15%, transparent) 0%,
+      transparent 70%),
+    radial-gradient(120% 80% at 0% 0%,
+      color-mix(in oklab, var(--brand-start, #7a3cff) 12%, transparent) 0%,
+      transparent 75%),
+    #ffffff;
+  color: black;
+}
+
+.footer-hero-light::before {
+  color: black;
+  opacity: 0.02;
+}
+
+/* Social icon pills */
+.footer-social {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  transition: transform .2s cubic-bezier(.22,1,.36,1), background-color .2s ease, color .2s ease;
+}
+
+.footer-social:hover { 
+  transform: translateY(-2px); 
+  background: var(--bs-body-bg); 
+  color: var(--bs-body-color); 
+}
+
+/* Dark theme social icons */
+.footer-hero-dark .footer-social {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-hero-dark .footer-social:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Light theme social icons */
+.footer-hero-light .footer-social {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.footer-hero-light .footer-social:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: black;
+}
+
+/* Placeholder logo chip if no image supplied */
+.footer-logo-placeholder {
+  width: 32px; 
+  height: 32px;
+  background: linear-gradient(135deg, var(--brand-start, #7a3cff), var(--brand-end, #4ea1ff));
+}
+
+/* Increase top/bottom rhythm on larger screens */
+@media (min-width: 992px) {
+  .py-lg-6 { 
+    padding-top: 4.5rem !important; 
+    padding-bottom: 4.5rem !important; 
+  }
+}
+
+/* Responsive watermark text */
+@media (max-width: 768px) {
+  .footer-hero::before {
+    font-size: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-hero::before {
+    font-size: 4rem;
+  }
+} 

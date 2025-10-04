@@ -1,0 +1,19 @@
+/* Custom styles for Stripe Elements */
+
+.stripe-input-container {
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 0.375rem; /* Matches Bootstrap's default */
+    background-color: rgba(0, 0, 0, 0.2);
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+.stripe-input-container:focus-within {
+    border-color: #ffc107; /* Bootstrap warning color */
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+/* Ensure the Stripe Element itself is transparent so the container background shows */
+.StripeElement {
+    background-color: transparent;
+} 

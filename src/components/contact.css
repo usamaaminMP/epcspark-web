@@ -1,0 +1,643 @@
+/* Contact Page Styles */
+.contact-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--brand-start, #7a3cff), var(--brand-end, #4ea1ff));
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(122, 60, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(78, 161, 255, 0.1) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.contact-dark {
+  background: linear-gradient(135deg, #1a0b2e 0%, #2d1b69 25%, #1e3a8a 50%, #1e40af 75%, #3b82f6 100%) !important;
+}
+
+.contact-dark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(122, 60, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(78, 161, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.contact-light {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+}
+
+.contact-light::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(122, 60, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(78, 161, 255, 0.08) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.contact-badge {
+  display: inline-block;
+}
+
+.contact-badge .badge {
+  background: linear-gradient(135deg, var(--brand-start, #7a3cff), var(--brand-end, #4ea1ff)) !important;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.contact-info {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-options {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-option {
+  padding: 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-option:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-start, #7a3cff), var(--brand-end, #4ea1ff)) !important;
+  box-shadow: 0 4px 15px rgba(122, 60, 255, 0.3);
+}
+
+.contact-icon i {
+  font-size: 1.25rem;
+}
+
+.testimonial {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.testimonial blockquote {
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.testimonial-avatar {
+  flex-shrink: 0;
+}
+
+.contact-form {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+  border-color: var(--brand-start, #7a3cff);
+  box-shadow: 0 0 0 0.2rem rgba(122, 60, 255, 0.25);
+  outline: none;
+}
+
+.contact-form .btn-primary {
+  background: linear-gradient(135deg, var(--brand-start, #7a3cff), var(--brand-end, #4ea1ff));
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(122, 60, 255, 0.3);
+}
+
+.contact-form .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(122, 60, 255, 0.4);
+  background: linear-gradient(135deg, #8b5cf6, #60a5fa);
+}
+
+/* Feedback Section Styles */
+.feedback-badge .badge {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.feedback-form-container {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+}
+
+/* Rating Stars */
+.rating-section {
+  padding: 2rem;
+  background: rgba(122, 60, 255, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(122, 60, 255, 0.1);
+}
+
+.rating-stars {
+  margin: 1rem 0;
+}
+
+.rating-star {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rating-star:hover {
+  color: #fbbf24;
+  transform: scale(1.1);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.rating-star.active {
+  color: #fbbf24;
+  animation: starPop 0.3s ease;
+}
+
+.rating-star.active i {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5));
+}
+
+@keyframes starPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Feedback Form Styling */
+.feedback-form-container input,
+.feedback-form-container textarea,
+.feedback-form-container select {
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.feedback-form-container input:focus,
+.feedback-form-container textarea:focus,
+.feedback-form-container select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+  outline: none;
+}
+
+.feedback-form-container .btn-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.feedback-form-container .btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.feedback-form-container .btn-success:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Checkbox Styling */
+.feedback-form-container .form-check-input {
+  border-radius: 6px;
+  border: 2px solid #d1d5db;
+  transition: all 0.3s ease;
+}
+
+.feedback-form-container .form-check-input:checked {
+  background-color: #10b981;
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+}
+
+.feedback-form-container .form-check-input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+}
+
+/* Success Alert Styling */
+.alert-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  color: #065f46;
+}
+
+.alert-success .btn-close {
+  filter: invert(1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-page {
+    padding: 1rem 0;
+  }
+  
+  .feedback-form-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .rating-star {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  .rating-section {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-form,
+  .feedback-form-container {
+    padding: 1.5rem 1rem;
+  }
+  
+  .rating-star {
+    width: 45px;
+    height: 45px;
+    font-size: 1.25rem;
+  }
+  
+  .display-4 {
+    font-size: 2.5rem;
+  }
+  
+  .display-5 {
+    font-size: 2rem;
+  }
+}
+
+/* Dark Theme Adjustments */
+.contact-dark .feedback-form-container {
+  background: rgba(26, 11, 46, 0.95) !important;
+  border: 1px solid rgba(122, 60, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(122, 60, 255, 0.15);
+}
+
+.contact-dark .contact-form {
+  background: rgba(26, 11, 46, 0.95) !important;
+  border: 1px solid rgba(122, 60, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(122, 60, 255, 0.15);
+}
+
+.contact-dark .rating-section {
+  background: rgba(122, 60, 255, 0.1);
+  border: 1px solid rgba(122, 60, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.contact-dark .contact-option {
+  background: rgba(122, 60, 255, 0.1);
+  border: 1px solid rgba(122, 60, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.contact-dark .contact-option:hover {
+  background: rgba(122, 60, 255, 0.15);
+  border-color: rgba(122, 60, 255, 0.4);
+  box-shadow: 0 8px 25px rgba(122, 60, 255, 0.25);
+}
+
+.contact-dark .testimonial {
+  background: rgba(122, 60, 255, 0.1) !important;
+  border: 1px solid rgba(122, 60, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.contact-dark .contact-form input,
+.contact-dark .contact-form textarea,
+.contact-dark .contact-form select {
+  background: rgba(45, 27, 105, 0.8) !important;
+  border: 2px solid rgba(122, 60, 255, 0.3);
+  color: #e6eaff !important;
+}
+
+.contact-dark .contact-form input:focus,
+.contact-dark .contact-form textarea:focus,
+.contact-dark .contact-form select:focus {
+  border-color: var(--brand-start, #7a3cff);
+  box-shadow: 0 0 0 0.2rem rgba(122, 60, 255, 0.25);
+  background: rgba(45, 27, 105, 0.9) !important;
+}
+
+.contact-dark .feedback-form-container input,
+.contact-dark .feedback-form-container textarea,
+.contact-dark .feedback-form-container select {
+  background: rgba(45, 27, 105, 0.8) !important;
+  border: 2px solid rgba(16, 185, 129, 0.3);
+  color: #e6eaff !important;
+}
+
+.contact-dark .feedback-form-container input:focus,
+.contact-dark .feedback-form-container textarea:focus,
+.contact-dark .feedback-form-container select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+  background: rgba(45, 27, 105, 0.9) !important;
+}
+
+.contact-dark .contact-form input::placeholder,
+.contact-dark .contact-form textarea::placeholder,
+.contact-dark .contact-form select::placeholder,
+.contact-dark .feedback-form-container input::placeholder,
+.contact-dark .feedback-form-container textarea::placeholder,
+.contact-dark .feedback-form-container select::placeholder {
+  color: rgba(230, 234, 255, 0.6) !important;
+}
+
+.contact-dark .form-check-input {
+  background-color: rgba(45, 27, 105, 0.8) !important;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.contact-dark .form-check-input:checked {
+  background-color: #10b981 !important;
+  border-color: #10b981;
+}
+
+/* Animation for form elements */
+.feedback-form-container input,
+.feedback-form-container textarea,
+.feedback-form-container select {
+  animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover effects for form containers */
+.contact-form:hover,
+.feedback-form-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+} 
+
+/* Light Theme Enhancements */
+.contact-light .contact-form {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(122, 60, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(122, 60, 255, 0.1), 0 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+.contact-light .feedback-form-container {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1), 0 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+.contact-light .contact-option {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(122, 60, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(122, 60, 255, 0.08);
+}
+
+.contact-light .contact-option:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(122, 60, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(122, 60, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.contact-light .testimonial {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(122, 60, 255, 0.15);
+  box-shadow: 0 8px 20px rgba(122, 60, 255, 0.08);
+}
+
+.contact-light .rating-section {
+  background: rgba(122, 60, 255, 0.03);
+  border: 1px solid rgba(122, 60, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.contact-light .contact-form input,
+.contact-light .contact-form textarea,
+.contact-light .contact-form select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 2px solid rgba(122, 60, 255, 0.15);
+  color: #1f2937 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contact-light .contact-form input:focus,
+.contact-light .contact-form textarea:focus,
+.contact-light .contact-form select:focus {
+  border-color: var(--brand-start, #7a3cff);
+  box-shadow: 0 0 0 0.2rem rgba(122, 60, 255, 0.15), 0 4px 8px rgba(122, 60, 255, 0.1);
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+.contact-light .feedback-form-container input,
+.contact-light .feedback-form-container textarea,
+.contact-light .feedback-form-container select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 2px solid rgba(16, 185, 129, 0.15);
+  color: #1f2937 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contact-light .feedback-form-container input:focus,
+.contact-light .feedback-form-container textarea:focus,
+.contact-light .feedback-form-container select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15), 0 4px 8px rgba(16, 185, 129, 0.1);
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+.contact-light .contact-form input::placeholder,
+.contact-light .contact-form textarea::placeholder,
+.contact-light .contact-form select::placeholder,
+.contact-light .feedback-form-container input::placeholder,
+.contact-light .feedback-form-container textarea::placeholder,
+.contact-light .feedback-form-container select::placeholder {
+  color: rgba(107, 114, 128, 0.7) !important;
+}
+
+.contact-light .form-check-input {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border: 2px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contact-light .form-check-input:checked {
+  background-color: #10b981 !important;
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+}
+
+.contact-light .form-check-input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+}
+
+/* Enhanced Button Styling for Light Theme */
+.contact-light .contact-form .btn-primary {
+  background: linear-gradient(135deg, var(--brand-start, #7a3cff), var(--brand-end, #4ea1ff));
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(122, 60, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contact-light .contact-form .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(122, 60, 255, 0.35), 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #8b5cf6, #60a5fa);
+}
+
+.contact-light .feedback-form-container .btn-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contact-light .feedback-form-container .btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35), 0 4px 8px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* Enhanced Contact Options for Light Theme */
+.contact-light .contact-icon {
+  box-shadow: 0 4px 15px rgba(122, 60, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contact-light .contact-option:hover .contact-icon {
+  box-shadow: 0 6px 20px rgba(122, 60, 255, 0.35), 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Enhanced Testimonial for Light Theme */
+.contact-light .testimonial:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(122, 60, 255, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+} 
+/* Success Message Styling */
+.contact-dark .alert-success {
+  background-color: rgba(25, 135, 84, 0.9) !important;
+  border-color: rgba(25, 135, 84, 0.3) !important;
+  color: white !important;
+}
+
+.contact-dark .alert-success .bi-check-circle {
+  color: white !important;
+}
+
+.contact-dark .alert-success strong {
+  color: white !important;
+}
+
+.contact-light .alert-success {
+  background-color: rgba(25, 135, 84, 0.1) !important;
+  border-color: rgba(25, 135, 84, 0.3) !important;
+  color: #155724 !important;
+}
+
+.contact-light .alert-success .bi-check-circle {
+  color: #155724 !important;
+}
+
+.contact-light .alert-success strong {
+  color: #155724 !important;
+}
+
+/* Make success messages more prominent */
+.alert-success {
+  font-size: 1.1rem !important;
+  font-weight: 500 !important;
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.2) !important;
+  border-radius: 12px !important;
+  border: 2px solid !important;
+}

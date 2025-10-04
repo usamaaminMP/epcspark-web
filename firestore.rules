@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(data) {
+      return signedIn() && data.uid == request.auth.uid;
+    }
+    function isPathOwner(id) {
+      return signedIn() && id == request.auth.uid;
+    }
+
+    // 👤 Users
+    match /Users/{userId} {
+      allow read, write: if isPathOwner(userId);
+    }
+
+    // 👤 User Profiles
+    match /UserProfiles/{profileId} {
+      allow read, write: if isPathOwner(profileId);
+    }
+
+    // 🗂️ Clients
+    match /Clients/{clientId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 🏠 NextEPC
+    match /NextEPC/{epcId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 📂 Subcollections under NextEPC
+    match /NextEPC/{epcId}/{sub=**} {
+      allow read, write: if signedIn() &&
+        get(/databases/$(database)/documents/NextEPC/$(epcId)).data.uid == request.auth.uid;
+    }
+
+    // ⏰ Reminders
+    match /Reminders/{reminderId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 📊 Assessments
+    match /Assessments/{assessmentId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 🏘️ Properties
+    match /Properties/{propertyId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 💳 Subscriptions
+    match /Subscriptions/{subscriptionId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 📑 EPC Reports
+    match /EPCReports/{reportId} {
+      allow create: if request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isOwner(resource.data);
+    }
+
+    // 📩 Messages collection (Contact Form)
+    match /messages/{docId} {
+      allow create: if
+        request.resource.data.firstName is string &&
+        request.resource.data.lastName  is string &&
+        request.resource.data.email     is string &&
+        request.resource.data.message   is string;
+      allow read, update, delete: if false;
+    }
+
+    // ⭐ Feedback collection (Feedback Form)
+    match /feedback/{docId} {
+      allow create: if
+        
+        request.resource.data.rating is int &&
+        request.resource.data.feedbackCategory is string;
+      allow read, update, delete: if false;
+    }
+
+    // 🛠️ Admin bypass (custom claim "admin")
+    match /{document=**} {
+      allow read, write: if signedIn() && request.auth.token.admin == true;
+    }
+  }
+}

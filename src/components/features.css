@@ -1,0 +1,353 @@
+/* Features Section - Now handled by dedicated features.css file */
+.features-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.features-badge {
+  display: inline-block;
+}
+
+.features-badge .badge {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Feature Cards */
+.feature-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(122, 60, 255, 0.02), rgba(78, 161, 255, 0.02));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+/* Light Theme Cards */
+.feature-card-light {
+  background: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border-color: rgba(122, 60, 255, 0.1);
+}
+
+.feature-card-light:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(122, 60, 255, 0.15);
+  border-color: rgba(122, 60, 255, 0.2);
+}
+
+/* Dark Theme Cards */
+.feature-card-dark {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border-color: rgba(122, 60, 255, 0.2);
+}
+
+.feature-card-dark:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(122, 60, 255, 0.25);
+  border-color: rgba(122, 60, 255, 0.3);
+}
+
+/* Feature Icon Above Card */
+.feature-icon-above {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.feature-icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(122, 60, 255, 0.1), rgba(78, 161, 255, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-icon-light {
+  background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+  color: #7a3cff;
+  border: 2px solid rgba(122, 60, 255, 0.1);
+}
+
+.feature-icon-dark {
+  background: linear-gradient(135deg, rgba(122, 60, 255, 0.15), rgba(78, 161, 255, 0.15));
+  color: #ffffff;
+  border: 2px solid rgba(122, 60, 255, 0.2);
+}
+
+.feature-card:hover .feature-icon::before {
+  opacity: 1;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.05);
+}
+
+/* Feature Title - Override all conflicting styles with maximum specificity */
+.features-section .feature-card .feature-title,
+.features-section .feature-title,
+.feature-card .feature-title,
+.feature-title,
+.feature-title:not(.features-section .feature-title),
+.feature-title-final {
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin-bottom: 1rem !important;
+  background: none !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+  text-align: center !important;
+  letter-spacing: normal !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  background-clip: unset !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+/* Remove any pseudo-elements that might be adding button-like appearance */
+.features-section .feature-card .feature-title::before,
+.features-section .feature-card .feature-title::after,
+.feature-card .feature-title::before,
+.feature-card .feature-title::after,
+.feature-title::before,
+.feature-title::after {
+  content: none !important;
+  background: none !important;
+  display: none !important;
+}
+
+/* Feature Description */
+.feature-description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1.5rem;
+}
+
+/* Feature Bullets */
+.feature-bullets {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding-left: 0;
+}
+
+.feature-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.feature-bullet-item i {
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.feature-bullet-item span {
+  flex: 1;
+}
+
+/* Why Choose EPC Spark Section */
+.why-choose-section {
+  position: relative;
+}
+
+/* Why Choose Cards */
+.why-choose-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.why-choose-card-light {
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  border-color: rgba(122, 60, 255, 0.08);
+}
+
+.why-choose-card-dark {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  border-color: rgba(122, 60, 255, 0.15);
+}
+
+.why-choose-card:hover {
+  transform: translateY(-4px);
+}
+
+.why-choose-card-light:hover {
+  box-shadow: 0 12px 40px rgba(122, 60, 255, 0.12);
+  border-color: rgba(122, 60, 255, 0.2);
+}
+
+.why-choose-card-dark:hover {
+  box-shadow: 0 12px 40px rgba(122, 60, 255, 0.2);
+  border-color: rgba(122, 60, 255, 0.25);
+}
+
+/* Why Choose Icons */
+.why-choose-icon-wrapper {
+  text-align: center;
+}
+
+.why-choose-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.why-choose-icon-light {
+  background: linear-gradient(135deg, rgba(122, 60, 255, 0.1), rgba(78, 161, 255, 0.1));
+  color: #7a3cff;
+  border: 2px solid rgba(122, 60, 255, 0.15);
+}
+
+.why-choose-icon-dark {
+  background: linear-gradient(135deg, rgba(122, 60, 255, 0.2), rgba(78, 161, 255, 0.2));
+  color: #ffffff;
+  border: 2px solid rgba(122, 60, 255, 0.25);
+}
+
+.why-choose-card:hover .why-choose-icon {
+  transform: scale(1.05);
+}
+
+/* Why Choose Text */
+.why-choose-text {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .feature-card {
+    padding: 1.5rem;
+  }
+  
+  .feature-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .features-section .feature-card .feature-title,
+  .feature-card .feature-title,
+  .feature-title {
+    font-size: 1.2rem !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  
+  .feature-description {
+    font-size: 0.9rem;
+  }
+  
+  .feature-bullet-item {
+    font-size: 0.85rem;
+  }
+  
+  .why-choose-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .why-choose-icon {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .why-choose-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Animation for cards on load */
+.feature-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3) { animation-delay: 0.3s; }
+.feature-card:nth-child(4) { animation-delay: 0.4s; }
+.feature-card:nth-child(5) { animation-delay: 0.5s; }
+.feature-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 
